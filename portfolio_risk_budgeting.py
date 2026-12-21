@@ -2,32 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 IR1: Portfolio Construction and Risk Budgeting
-==============================================
 
-The question this project answers:
-    If a US investor (measured in US dollars, using total returns) splits
-    money across seven asset-class ETFs, which way of splitting it works best,
-    where does the risk really come from, and which portfolio held up best in
-    2022, when stocks and bonds fell together?
-
-The story, in order (each stage feeds the next):
-    0. Load the data              -> what we have to work with
-    1. Clean it                   -> can we trust it?
-    2. Each fund on its own       -> how much did it pay, how bumpy was it?
-    3. How funds move together    -> correlation and covariance
-    4. Four portfolios            -> equal weight, minimum variance,
-                                     max Sharpe, risk parity
-    5. Efficient frontier         -> the best return for each level of risk
-    6. Risk contributions         -> where the risk comes from (60/40 example)
-    7. Out-of-sample backtest     -> the fair test, with no hindsight
-    8. Drawdowns and 2022         -> the worst falls, and the brief's final question
-
-Data (WRDS, pulled 17 Dec 2026, Jan 2005 to Dec 2025, 252 months):
-    crsp_etf_monthly.csv  CRSP monthly total returns for the 7 ETFs
-    ff_rf_monthly.csv     Fama-French one-month T-bill rate (our "cash")
-
-CRSP and Fama-French data come through a WRDS licence, so the CSV files are
-NOT included in this repository. See README.md for how to rebuild them.
 
 Author: Peter Adjetey
 """
@@ -191,7 +166,7 @@ sharpe_mv = ret_mv / vol_mv
 # It is 5.79%. ("success = True" alone isn't proof: the first run failed this check.)
 
 
-# --- Recipe 3: maximum Sharpe -----------------------------------------------------
+# --- Recipe 3: maximum Sharpe 
 # The most reward per unit of risk. The optimiser can only make numbers
 # SMALLER, so we ask for the smallest NEGATIVE Sharpe (deepest hole = tallest hill).
 def neg_sharpe(w):
@@ -212,7 +187,7 @@ sharpe_ms = ret_ms / vol_ms
 # Limit: it uses past average returns, the shakiest input (gold's big run).
 
 
-# --- Recipe 4: risk parity ----------------------------------------------------------
+# --- Recipe 4: risk parity 
 # Equal weight splits the MONEY evenly; risk parity splits the RISK evenly.
 # Like a band where the drummer drowns out the flute: turn the volume knobs
 # until every player is heard equally.
